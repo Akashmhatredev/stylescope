@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleScope test: typography</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .article { font-family: "Iowan Old Style", Georgia, serif; font-size: 18px; color: #292524; max-width: 68ch; }
+    .article h1 { font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.1; }
+    .article h2 { font-weight: 600; }
+    .kicker { text-transform: uppercase; letter-spacing: 0.12em; font: 600 12px/1 system-ui, sans-serif; color: #a16207; }
+    .lede { font-size: 1.25em; font-style: italic; color: #57534e; }
+    .pull { font-size: 24px; text-align: center; border-top: 2px solid; border-bottom: 2px solid; padding: 16px 0; margin: 32px 0; }
+    .mono { font-family: ui-monospace, monospace; white-space: pre; background: #1c1917; color: #fafaf9; padding: 12px 16px; border-radius: 8px; overflow: auto; }
+    .tight { letter-spacing: -0.05em; word-break: break-all; }
+    .underline { text-decoration: underline wavy #e11d48; }
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">StyleScope test pages</a><a href="index.html">Hero</a><a href="typography.html">Typography</a><a href="layout.html">Layout</a><a href="components.html">Buttons &amp; cards</a><a href="inherited.html">Inherited</a><a href="dynamic.html">Dynamic</a><a href="responsive.html">Responsive</a><a href="strict-csp.html">Strict CSP</a><a href="isolated.html">Isolated</a></nav>
+  <main class="page">
+    <article class="article">
+      <p class="kicker">Field notes</p>
+      <h1>The quiet craft of typesetting</h1>
+      <p class="lede">Good typography is invisible until it isn't.</p>
+      <p id="para-1">Select <strong>a few words in this paragraph</strong> while inspecting to add the elements that hold them. Selecting across
+        <em>several</em> paragraphs adds each one.</p>
+      <p id="para-2">This second paragraph inherits its font from <code>.article</code> but its color comes from the same rule, two levels up from the
+        <a href="#">link inside it</a>.</p>
+      <p class="pull">“Whitespace is not empty; it is structure.”</p>
+      <h2>Code and odd cases</h2>
+      <pre class="mono">const answer = 42;   // white-space: pre</pre>
+      <p class="tight">Supercalifragilisticexpialidocious_with_word-break_break-all_and_negative_letter_spacing</p>
+      <p class="underline">Wavy underline via text-decoration shorthand.</p>
+      <blockquote>Browser default margins on a blockquote (user-agent stylesheet).</blockquote>
+      <ul><li>List item one</li><li>List item two with <b>bold</b></li></ul>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleScope test: hero</title>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">StyleScope test pages</a><a href="index.html">Hero</a><a href="typography.html">Typography</a><a href="layout.html">Layout</a><a href="components.html">Buttons &amp; cards</a><a href="inherited.html">Inherited</a><a href="dynamic.html">Dynamic</a><a href="responsive.html">Responsive</a><a href="strict-csp.html">Strict CSP</a><a href="isolated.html">Isolated</a></nav>
+  <main class="page">
+    <section class="hero" id="hero">
+      <h1 class="heading" id="hero-title">Build Better Products</h1>
+      <p class="description">Create amazing digital experiences.</p>
+      <button class="primary-button" type="button" onclick="document.getElementById('clicks').textContent = Number(document.getElementById('clicks').textContent) + 1">Get Started</button>
+      <a class="secondary-button" href="https://example.com/should-not-navigate">Learn more</a>
+      <p style="font-family: system-ui; font-size: 13px; color: #78716c">Button clicks: <span id="clicks">0</span> (stays 0 while inspecting)</p>
+    </section>
+
+    <h2>Definition-of-done walkthrough</h2>
+    <ol class="steps" style="font-family: system-ui, sans-serif; font-size: 14px; color: #44403c">
+      <li>Click the StyleScope icon, then <strong>Start Inspecting</strong>. The inspector floats over this page.</li>
+      <li>Click the heading: its typography shows at once. Click the paragraph: both stay selected and <strong>Compare</strong> appears.</li>
+      <li>Open <strong>Compare</strong>: only the differences are listed. Edit a value, or copy one from A to B.</li>
+      <li>Go back, change the heading's <code>font-size</code>, then undo, reset and export from the toolbar and the “More” menu.</li>
+    </ol>
+
+    <div class="cards">
+      <article class="card"><h3>Typography</h3><p>Font stacks, inheritance, text selection.</p></article>
+      <article class="card"><h3>Layout</h3><p>Flexbox, grid, positioning, overflow.</p></article>
+      <article class="card"><h3>Cascade</h3><p>Specificity, !important, @layer, inline styles.</p></article>
+    </div>
+  </main>
+</body>
+</html>

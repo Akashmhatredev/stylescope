@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleScope test: inherited styles</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .theme-dark { color: #e5e7eb; background: #18181b; font-family: system-ui, sans-serif; padding: 24px; border-radius: 12px; cursor: default; }
+    .theme-dark .section { font-size: 15px; letter-spacing: 0.01em; line-height: 1.7; }
+    .theme-dark .deep { text-transform: capitalize; }
+    .explicit-inherit { border: 2px solid; border-color: inherit; color: inherit; }
+    .unset-color { color: unset; }
+    .accent { color: #a3e635; }
+    .vars { --accent: #f472b6; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">StyleScope test pages</a><a href="index.html">Hero</a><a href="typography.html">Typography</a><a href="layout.html">Layout</a><a href="components.html">Buttons &amp; cards</a><a href="inherited.html">Inherited</a><a href="dynamic.html">Dynamic</a><a href="responsive.html">Responsive</a><a href="strict-csp.html">Strict CSP</a><a href="isolated.html">Isolated</a></nav>
+  <main class="page">
+    <div class="theme-dark" id="theme">
+      <section class="section" id="section">
+        <div class="level-1">
+          <div class="level-2">
+            <p class="deep" id="deep-text">this text inherits color from .theme-dark, font-size from .section and text-transform from its own rule.</p>
+            <span id="plain-span">A span four levels below the color declaration.</span>
+          </div>
+        </div>
+        <p class="explicit-inherit">Explicit <code>color: inherit</code> and <code>border-color: inherit</code>.</p>
+        <p class="unset-color">color: unset (acts as inherit)</p>
+        <p><span class="accent">Accent</span> inside a paragraph · <span class="vars">custom property var(--accent)</span></p>
+        <h3>UA default: h3 gets font-size and margins from the browser stylesheet, color from .theme-dark</h3>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleScope test: responsive</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .r-title { font: 800 clamp(24px, 5vw, 56px)/1.05 system-ui, sans-serif; letter-spacing: -0.03em; }
+    .r-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .r-grid > div { padding: 16px; background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; font: 14px system-ui; }
+    @media (min-width: 640px) { .r-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .r-grid { grid-template-columns: repeat(4, 1fr); } .r-title { color: #4f46e5; } }
+    @media (prefers-color-scheme: dark) { .scheme { background: #1c1917; color: #fafaf9; } }
+    .shell { container-type: inline-size; border: 1px dashed #a8a29e; padding: 12px; resize: horizontal; overflow: auto; max-width: 100%; }
+    .cq-card { font: 14px system-ui; padding: 12px; background: #ecfccb; }
+    @container (min-width: 420px) { .cq-card { font-size: 18px; background: #bbf7d0; } }
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">StyleScope test pages</a><a href="index.html">Hero</a><a href="typography.html">Typography</a><a href="layout.html">Layout</a><a href="components.html">Buttons &amp; cards</a><a href="inherited.html">Inherited</a><a href="dynamic.html">Dynamic</a><a href="responsive.html">Responsive</a><a href="strict-csp.html">Strict CSP</a><a href="isolated.html">Isolated</a></nav>
+  <main class="page">
+    <h1 class="r-title">Resize the window: this title uses clamp() and @media</h1>
+    <div class="r-grid"><div>One</div><div>Two</div><div>Three</div><div>Four</div></div>
+    <p class="scheme" style="padding:12px; font-family:system-ui">prefers-color-scheme media query</p>
+    <div class="shell"><div class="cq-card" id="cq">Container query card (drag the corner of the dashed box)</div></div>
+  </main>
+</body>
+</html>

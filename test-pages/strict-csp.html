@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleScope test: strict Content-Security-Policy</title>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">StyleScope test pages</a><a href="index.html">Hero</a><a href="typography.html">Typography</a><a href="layout.html">Layout</a><a href="components.html">Buttons &amp; cards</a><a href="inherited.html">Inherited</a><a href="dynamic.html">Dynamic</a><a href="responsive.html">Responsive</a><a href="strict-csp.html">Strict CSP</a><a href="isolated.html">Isolated</a></nav>
+  <main class="page">
+    <section class="hero">
+      <h1 class="heading" id="csp-title">Locked-down page</h1>
+      <p class="description" id="csp-text">This page is served with <code>style-src 'self'; frame-src 'none'</code>. Inline styles and frames from the page itself are refused, yet StyleScope's edits and its floating inspector still work.</p>
+      <button class="primary-button" type="button">A button</button>
+    </section>
+  </main>
+</body>
+</html>

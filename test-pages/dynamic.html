@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleScope test: dynamic content</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <!-- Cross-origin stylesheet (localhost vs 127.0.0.1, no CORS): StyleScope cannot read its rules. -->
+  <link rel="stylesheet" href="http://localhost:5190/assets/remote.css" />
+  <style>
+    .todo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .todo { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; font: 15px system-ui; }
+    .todo.done { color: #a8a29e; text-decoration: line-through; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .controls button { font: 500 13px system-ui; padding: 6px 12px; border-radius: 6px; border: 1px solid #d6d3d1; background: #fff; cursor: pointer; }
+    .pulse { font: 700 22px system-ui; transition: color 0.3s; }
+    .pulse.pulse-on { color: #dc2626; }
+    .frames { display: flex; gap: 12px; flex-wrap: wrap; }
+    .frames iframe { width: 300px; height: 120px; border: 1px solid #d6d3d1; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">StyleScope test pages</a><a href="index.html">Hero</a><a href="typography.html">Typography</a><a href="layout.html">Layout</a><a href="components.html">Buttons &amp; cards</a><a href="inherited.html">Inherited</a><a href="dynamic.html">Dynamic</a><a href="responsive.html">Responsive</a><a href="strict-csp.html">Strict CSP</a><a href="isolated.html">Isolated</a></nav>
+  <main class="page">
+    <h2>Framework-style re-rendering</h2>
+    <p style="font: 14px system-ui; color:#57534e">The list below is re-created with innerHTML on <code>render()</code> (run it from the buttons when not inspecting, or add <code>?auto=1</code> to re-render every 4 s). Selected items detach, then StyleScope re-finds them by selector.</p>
+    <div class="controls">
+      <button type="button" id="rerender">Re-render list</button>
+      <button type="button" id="add">Add item</button>
+      <button type="button" id="remove">Remove first item</button>
+      <button type="button" id="toggle-done">Toggle .done on item 2</button>
+    </div>
+    <ul class="todo-list" id="todos"></ul>
+
+    <h2>Live class changes</h2>
+    <p class="pulse" id="pulse">This text toggles .pulse-on every 2 seconds</p>
+
+    <h2>Shadow DOM</h2>
+    <fancy-card id="fancy"></fancy-card>
+    <secret-box id="secret"></secret-box>
+
+    <h2>Frames and cross-origin CSS</h2>
+    <p class="remote-styled" id="remote">Styled by a cross-origin stylesheet</p>
+    <div class="frames">
+      <iframe title="same-origin frame" srcdoc="<p style='font:14px system-ui;color:#4f46e5'>Same-origin srcdoc iframe</p>"></iframe>
+      <iframe title="cross-origin frame" src="http://localhost:5190/frame.html"></iframe>
+    </div>
+  </main>
+  <script>
+    let items = ['Write the spec', 'Build the extension', 'Test every interaction', 'Ship it']
+    let done = new Set([0])
+    let renders = 0
+    function render() {
+      renders++
+      document.getElementById('todos').innerHTML = items
+        .map((t, i) => `<li class="todo${done.has(i) ? ' done' : ''}" data-render="${renders}">${t}</li>`)
+        .join('')
+    }
+    window.render = render
+    window.addItem = () => { items.push('New item ' + (items.length + 1)); render() }
+    window.removeFirst = () => { items.shift(); done = new Set([...done].map(i => i - 1).filter(i => i >= 0)); render() }
+    window.toggleDone = () => { done.has(1) ? done.delete(1) : done.add(1); render() }
+    document.getElementById('rerender').onclick = render
+    document.getElementById('add').onclick = window.addItem
+    document.getElementById('remove').onclick = window.removeFirst
+    document.getElementById('toggle-done').onclick = window.toggleDone
+    render()
+    if (new URLSearchParams(location.search).get('auto')) setInterval(render, 4000)
+    setInterval(() => document.getElementById('pulse').classList.toggle('pulse-on'), 2000)
+
+    customElements.define('fancy-card', class extends HTMLElement {
+      constructor() {
+        super()
+        const root = this.attachShadow({ mode: 'open' })
+        root.innerHTML = `
+          <style>
+            :host { display: block; margin-bottom: 12px; }
+            .card { font: 15px system-ui; padding: 16px; border-radius: 10px; background: #0f172a; color: #e2e8f0; }
+            .card h4 { margin: 0 0 6px; font-size: 18px; color: #a3e635; }
+            ::slotted(em) { color: #f472b6; }
+          </style>
+          <div class="card" part="card"><h4 id="shadow-title">Open shadow root</h4><p class="shadow-text">Elements in here are inspectable; overrides go into the shadow root.</p></div>`
+      }
+    })
+    customElements.define('secret-box', class extends HTMLElement {
+      constructor() {
+        super()
+        const root = this.attachShadow({ mode: 'closed' })
+        root.innerHTML = `<style>p{font:15px system-ui;padding:12px;background:#fef2f2;color:#991b1b;border-radius:8px;margin:0}</style><p>Closed shadow root: only the host element can be selected.</p>`
+      }
+    })
+  </script>
+</body>
+</html>
