@@ -1,0 +1,65 @@
+# Publishes a GitHub release when a version tag is pushed.
+#
+#   1. Set "version" in package.json and commit.
+#   2. git tag v<version> && git push origin v<version>
+#
+# The release gets the built extension (stylescope-<version>.zip) attached,
+# ready to unzip and load from chrome://extensions.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Check the tag matches package.json
+        run: |
+          version=$(jq -r .version package.json)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version (expected v$version)."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Build and zip the extension
+        run: npm run package
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          ## Install
+
+          1. Download \`stylescope-$VERSION.zip\` below and unzip it into its own folder.
+          2. Open \`chrome://extensions\` and turn on **Developer mode**.
+          3. Choose **Load unpacked** and pick that folder.
+          4. Pin StyleScope, click its icon and choose **Start Inspecting** (or press Alt+Shift+S).
+
+          To update later, replace the folder's contents with the new version and press the reload button on StyleScope's card in \`chrome://extensions\`.
+          EOF
+          gh release create "$GITHUB_REF_NAME" "stylescope-$VERSION.zip" \
+            --verify-tag \
+            --title "StyleScope $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --generate-notes
