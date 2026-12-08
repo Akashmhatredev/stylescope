@@ -6,7 +6,19 @@ StyleScope is a Chrome extension (Manifest V3) for inspecting, editing and compa
 
 The page is the canvas, StyleScope is the control layer. Selections accumulate (a new pick never replaces an earlier one), every edit is reversible, and nothing is written to the page's own stylesheets.
 
-## Install (unpacked)
+## Install
+
+**[Download the latest release](https://github.com/Akashmhatredev/stylescope/releases/latest)**: take `stylescope-<version>.zip` from the release's assets and unzip it into its own folder.
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. **Load unpacked** and pick the unzipped folder.
+3. Pin StyleScope to the toolbar.
+
+For local `file://` pages, also turn on **Allow access to file URLs** for StyleScope.
+
+StyleScope is not on the Chrome Web Store, so it does not update by itself. To update, replace the folder's contents with a newer release and press the reload button on StyleScope's card in `chrome://extensions`.
+
+### Build from source
 
 Requires Node 20.19+ (the repo pins 24 in `.nvmrc`).
 
@@ -15,11 +27,7 @@ npm install
 npm run build          # writes dist/
 ```
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. **Load unpacked** and pick the `dist/` folder.
-3. Pin StyleScope to the toolbar.
-
-For local `file://` pages, also turn on **Allow access to file URLs** for StyleScope.
+Then load the `dist/` folder the same way.
 
 ## Using it
 
