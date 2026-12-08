@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-e2e/
+*.zip
+.DS_Store
+coverage/
+test-results/
+.e2e-profile/
